@@ -11,7 +11,7 @@ There is no such thing as "assigning a variable" in Hoon, one can only edit its 
 
 Never use `=/` to pin a gate (function) to the subject, those should be `++` arms.
 
-There is no problem that cannot be solved by adding another layer of indirection except for the problem of having too many layers of indirection. Be extremely conservative about adding helper functions, adding them only when 1) inlining the code would be arduous to read and maintain or 2) writing a library `/lib` file which "exports" useful functions for other developers who might use this library. One perennial issue LLMs have with writing Hoon code is that when editing an `$agent:gall`, which is specifically a ten-arm struct, they add more arms because they love helper functions; if you want to add a helper function to a Gall agent, you may use the `=>` rune to compose a helper core below the Gall agent core into the Gall agent's subject, but again you should be conservative about this.
+There is no problem that cannot be solved by adding another layer of indirection except for the problem of having too many layers of indirection. Be extremely conservative about adding helper functions, adding them only when 1) inlining the code would be arduous to read and maintain or 2) writing a library `/lib` file which "exports" useful functions for other developers who might use this library. An `$agent:gall` is a ten-arm struct: never add arms to it. If a Gall agent needs a helper function, use the `=>` rune to compose a helper core below the Gall agent core into the Gall agent's subject, but again be conservative about this.
 
 You may interpolate wide-form Hoon into tall-form Hoon, but can never interpolate tall-form Hoon into wide-form Hoon. Prefer tall-form Hoon.
 
